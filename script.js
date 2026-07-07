@@ -163,3 +163,72 @@ function scrollToTop() {
 }
 
 // Add any global utility functions here as needed
+
+// ==================== THEME TOGGLE ====================
+(function() {
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initial = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+        document.body.setAttribute('data-theme', theme);
+        if (themeToggle) themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    applyTheme(initial);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+            const current = document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('theme', next);
+        });
+    }
+})();
+
+// ==================== WHATSAPP BUTTON & CONTACT FORM ====================
+(function() {
+    const waBtn = document.getElementById('whatsapp-btn');
+    if (waBtn) {
+        waBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const phone = '254759833344';
+            const text = encodeURIComponent('Hello J & K Solutions, I would like to discuss...');
+            const url = `https://wa.me/${phone}?text=${text}`;
+            window.open(url, '_blank');
+        });
+    }
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (status) status.textContent = 'Sending...';
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: form.method || 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                form.reset();
+                if (status) status.textContent = 'Thanks — message sent!';
+            } else {
+                response.json().then(data => {
+                    if (status) status.textContent = data.error || 'Oops — there was a problem sending your message.';
+                }).catch(() => {
+                    if (status) status.textContent = 'Oops — there was a problem sending your message.';
+                });
+            }
+        }).catch(() => {
+            if (status) status.textContent = 'Network error — please try again later.';
+        });
+    });
+})();

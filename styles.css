@@ -10,11 +10,11 @@
     --secondary-color: #768080;
     --accent-color: #180a30;
     --dark-bg: #07111f;
-    --light-bg: #f3f7fc;
+    --light-bg: #010913;
     --text-dark: #0f172a;
     --text-light: #5b6472;
-    --border-color: #dce7f1;
-    --white: #ffffff;
+    --border-color: #56595c;
+    --white: #1e1b1b;
     --shadow: 0 8px 30px rgba(7, 17, 31, 0.08);
     --shadow-lg: 0 16px 48px rgba(7, 17, 31, 0.15);
 }
@@ -24,11 +24,91 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
     color: var(--text-dark);
     overflow-x: hidden;
     background: linear-gradient(180deg, #f8fbff 0%, var(--light-bg) 100%);
+}
+
+/* Dark mode support */
+:root {
+    --bg-gradient: linear-gradient(180deg, #f8fbff 0%, var(--light-bg) 100%);
+}
+
+body[data-theme="dark"] {
+    --primary-color: #6ea0a0;
+    --secondary-color: #5f8b7f;
+    --accent-color: #7a6f8f;
+    --dark-bg: #07111f;
+    --light-bg: #07121a;
+    --text-dark: #e6eef8;
+    --text-light: #bfcbd6;
+    --border-color: rgba(255,255,255,0.06);
+    background: linear-gradient(180deg,#07111f 0%, #081426 100%);
+    color: var(--text-dark);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* WhatsApp floating button */
+.whatsapp-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0f7a5a, #0b6b4f);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(5, 50, 40, 0.18);
+    z-index: 2000;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+/* Contact form styling */
+.contact-form {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.contact-form .form-row {
+    display: flex;
+    gap: 12px;
+}
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    background: var(--white);
+    color: var(--text-dark);
+}
+.contact-form textarea { resize: vertical; }
+.contact-form .form-actions { display:flex; align-items:center; }
+.form-note { font-size: 0.9rem; color: var(--text-light); margin-top: 0.5rem; }
+
+@media (max-width: 768px) {
+    .contact-form .form-row { flex-direction: column; }
 }
 
 .container {
@@ -149,6 +229,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
 }
 
 .hero-content {
@@ -160,6 +241,26 @@ body {
     font-size: 3rem;
     margin-bottom: 1rem;
     font-weight: 700;
+}
+
+/* Animated subtle overlay for hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03), transparent 10%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02), transparent 12%);
+    pointer-events: none;
+    animation: heroFloat 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+@keyframes heroFloat {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
 }
 
 .hero-content p {
@@ -179,12 +280,12 @@ body {
     font-weight: 600;
     transition: all 0.3s ease;
     border: 2px solid transparent;
-    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+    box-shadow: 0 6px 18px rgba(3, 10, 18, 0.08);
 }
 
 .cta-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+    box-shadow: 0 10px 30px rgba(3, 10, 18, 0.12);
 }
 
 .cta-button.secondary {

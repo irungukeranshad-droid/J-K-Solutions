@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>J and K Solutions - Professional Services</title>
+    <meta name="description" content="J & K Solutions provides strategic consulting, technical support, and business development to help organizations grow and operate more efficiently.">
+    <meta name="keywords" content="consulting, professional services, business development, technical support, strategy">
+    <meta name="author" content="J & K Solutions">
+    <meta property="og:title" content="J & K Solutions - Professional Services">
+    <meta property="og:description" content="Strategic consulting, technical support, and business development services to help your organization grow.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,6 +34,7 @@
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
                     <div class="hamburger">
                         <span></span>
                         <span></span>
@@ -171,6 +180,27 @@
                     <p><a href="mailto:irungukeranshad@gmail.com">irungukeranshad@gmail.com</a></p>
                 </div>
             </div>
+
+            <div class="contact-form-wrap" style="margin-top:2.5rem;">
+                <form id="contact-form" class="contact-form" action="https://formspree.io/f/yourFormId" method="POST">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Your name" required>
+                        <input type="email" name="email" placeholder="Your email" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" name="company" placeholder="Company (optional)">
+                    </div>
+                    <div class="form-row">
+                        <textarea name="message" rows="6" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="New contact from website">
+                    <div class="form-row form-actions">
+                        <button class="cta-button" type="submit">Send Message</button>
+                        <div id="form-status" aria-live="polite" style="margin-left:16px;align-self:center;color:var(--primary-color);"></div>
+                    </div>
+                </form>
+                <p class="form-note">We use Formspree to deliver messages by email. Replace the `action` attribute with your Formspree endpoint or use EmailJS if you prefer client-side SMTP.</p>
+            </div>
         </div>
     </section>
 
@@ -205,6 +235,7 @@
         </div>
     </footer>
 
+    <a href="#" id="whatsapp-btn" class="whatsapp-btn" aria-label="Chat on WhatsApp">💬</a>
     <script src="script.js"></script>
 </body>
 </html>
